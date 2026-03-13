@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - RAFZX</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --card: #141417;
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --accent: #ff2d55;
+            --qris-bg: #ffffff; /* Latar belakang putih untuk kode QR agar mudah dipindai */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .payment-card {
+            background: var(--card);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .description {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 10px;
+            margin-bottom: 35px;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .method-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .method-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        /* Spesifik untuk item yang memiliki flex layout (DANA, GOPAY) */
+        .method-item.flex-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Spesifik untuk item QRIS agar kontennya rata tengah */
+        .method-item.qris-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .method-item:hover {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: left;
+        }
+        
+        /* Label QRIS rata tengah */
+        .qris-item .label {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .value {
+            display: block;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 1.1rem;
+            margin-top: 4px;
+            text-align: left;
+        }
+
+        .not-available {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .copy-btn:active {
+            opacity: 0.7;
+        }
+
+        /* Gaya untuk Foto QRIS */
+        .qris-image-container {
+            background-color: var(--qris-bg);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+        }
+
+        .qris-image {
+            max-width: 200px; /* Atur lebar maksimal gambar */
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-card">
+        <div class="header">
+            <h1>RAFZX</h1>
+            <p class="description">INI TAHAP PENGEMBANGAN JADI KALAU ADA YANG ERROR MAKLUMIN</p>
+        </div>
+
+        <div class="method-list">
+            <div class="method-item flex-item">
+                <div class="info">
+                    <span class="label">DANA</span>
+                    <span class="value">085752092361</span>
+                </div>
+                <button class="copy-btn" onclick="copyNum('085752092361')">SALIN</button>
+            </div>
+
+            <div class="method-item flex-item">
+                <div class="info">
+                    <span class="label">GOPAY</span>
+                    <span class="not-available">TIDAK TERSEDIA</span>
+                </div>
+            </div>
+
+            <div class="method-item qris-item">
+                <div class="info">
+                    <span class="label">QRIS PAY</span>
+                </div>
+                <div class="qris-image-container">
+                    <img src="https://files.catbox.moe/kx52fk.jpg" alt="QRIS Payment RAFZX" class="qris-image">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 RAFZX • SECURE PAYMENT INTERFACE
+        </div>
+    </div>
+
+    <script>
+        function copyNum(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor DANA berhasil disalin!');
+            }).catch(err => {
+                console.error('Gagal menyalin: ', err);
+            });
+        }
+    </script>
+
+</body>
+</html>
